@@ -68,7 +68,7 @@ def register_routes(app):
         return jsonify({"message": "Student deleted successfully"})
     
     return jsonify({"message": "Student not found"}), 404
-
+#sarth
 
     
 
