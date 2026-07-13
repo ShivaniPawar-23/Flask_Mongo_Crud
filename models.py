@@ -15,8 +15,11 @@ def get_student_by_id(id):
 def update_student_by_id(id, data):
     
     breakpoint()
-    return students.update_one({"id": ObjectId(id)}, {"$set": data})
+    return students.update_one({"_id": ObjectId(id)}, {"$set": data})
 
+def update_student_by_id1(id, data):
+    
+    return students.update_one({"_id": ObjectId(id)}, {"$set": data})
 
 
 def delete_student_by_id(id):
