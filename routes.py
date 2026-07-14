@@ -1,5 +1,5 @@
 from flask import request, jsonify
-from models import add_student, get_all_students, get_student_by_id, update_student_by_id, delete_student_by_id
+from models import add_student, get_all_students, get_student_by_id, update_student_by_id, delete_student_by_id, update_student_by_id1
 
 
 def register_routes(app):
@@ -46,7 +46,7 @@ def register_routes(app):
 
  
   @app.route("/students/<id>", methods=["PUT"])
-  def update_student(id):
+  def update_student_put(id):
 
     data = request.get_json()
     result = update_student_by_id(id, data)
@@ -57,8 +57,24 @@ def register_routes(app):
     return jsonify({"message": "Student not found or no changes made"}), 404
 
 
+   
+  @app.route("/students/<id>", methods=["PATCH"])
+  def update_student_patch(id):
+     
+     data = request.get_json()
+     result = update_student_by_id1(id, data)
+
+     if result.matched_count == 0:
+        return jsonify({"message": "Student not found"}), 404
+     
+     if result.modified_count == 0:
+        return jsonify({"message": "No changes made"}), 200
+     
+     return jsonify({"message": "Student updated successfully!"}), 200
+  
 
 
+  
   @app.route("/students/<id>", methods=["DELETE"])
   def delete_student(id):
 
@@ -68,7 +84,6 @@ def register_routes(app):
         return jsonify({"message": "Student deleted successfully"})
     
     return jsonify({"message": "Student not found"}), 404
-
 
     
 
